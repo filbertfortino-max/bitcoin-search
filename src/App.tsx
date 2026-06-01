@@ -57,11 +57,9 @@ interface ImageResult {
 export default function App() {
   const [images, setImages] = useState<ImageResult[]>([]);
   const [loading, setLoading] = useState(false);
-  const [searched, setSearched] = useState(false);
 
   const fetchImages = async () => {
     setLoading(true);
-    setSearched(true);
     // Simulate loading delay
     await new Promise((resolve) => setTimeout(resolve, 1000));
     setImages(BITCOIN_IMAGES);
