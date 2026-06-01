@@ -1,6 +1,52 @@
 import { useState } from "react";
 
-const API_KEY = "e87bd54cd5623b5ec52da4962db2051af0d74d3f6d0a12e4fc3b82b74711f3ac"; // <-- replace this
+const BITCOIN_IMAGES = [
+  {
+    original: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/1200px-Bitcoin.svg.png",
+    title: "Bitcoin Official Logo",
+    source: "wikipedia.org"
+  },
+  {
+    original: "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=500",
+    title: "Bitcoin Coin Photography",
+    source: "unsplash.com"
+  },
+  {
+    original: "https://images.unsplash.com/photo-1605792657660-596af9009e82?w=500",
+    title: "Bitcoin Digital Currency",
+    source: "unsplash.com"
+  },
+  {
+    original: "https://images.unsplash.com/photo-1622630998477-20aa696ecb05?w=500",
+    title: "Crypto Bitcoin Trading",
+    source: "unsplash.com"
+  },
+  {
+    original: "https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?w=500",
+    title: "Bitcoin Technology Concept",
+    source: "unsplash.com"
+  },
+  {
+    original: "https://images.unsplash.com/photo-1516245834210-c4c142787335?w=500",
+    title: "Bitcoin Gold Coin",
+    source: "unsplash.com"
+  },
+  {
+    original: "https://images.unsplash.com/photo-1634704784915-aacf363b021f?w=500",
+    title: "Bitcoin Blockchain Network",
+    source: "unsplash.com"
+  },
+  {
+    original: "https://images.unsplash.com/photo-1591994843349-f415893b3a6b?w=500",
+    title: "Bitcoin Investment",
+    source: "unsplash.com"
+  },
+  {
+    original: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=500",
+    title: "Cryptocurrency Market",
+    source: "unsplash.com"
+  },
+];
 
 interface ImageResult {
   original: string;
@@ -16,15 +62,9 @@ export default function App() {
   const fetchImages = async () => {
     setLoading(true);
     setSearched(true);
-    try {
-      const res = await fetch(
-        `https://serpapi.com/search.json?engine=google_images&q=bitcoin+cryptocurrency&api_key=${API_KEY}`
-      );
-      const data = await res.json();
-      setImages(data.images_results || []);
-    } catch (err) {
-      console.error("Failed to fetch:", err);
-    }
+    // Simulate loading delay
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    setImages(BITCOIN_IMAGES);
     setLoading(false);
   };
 
@@ -54,7 +94,6 @@ export default function App() {
             color: "#f7931a",
             letterSpacing: "4px",
             textTransform: "uppercase",
-            textDecoration: "none",
             marginBottom: "10px",
           }}
         >
@@ -111,10 +150,6 @@ export default function App() {
           padding: "20px",
         }}
       >
-        {searched && images.length === 0 && !loading && (
-          <p style={{ color: "#aaa", fontSize: "18px" }}>No images found.</p>
-        )}
-
         {images.map((img, index) => (
           <div
             key={index}
@@ -129,15 +164,12 @@ export default function App() {
               cursor: "pointer",
             }}
             onMouseOver={(e) => {
-              (e.currentTarget as HTMLDivElement).style.transform =
-                "scale(1.03)";
-              (e.currentTarget as HTMLDivElement).style.boxShadow =
-                "0 8px 30px rgba(247,147,26,0.3)";
+              (e.currentTarget as HTMLDivElement).style.transform = "scale(1.03)";
+              (e.currentTarget as HTMLDivElement).style.boxShadow = "0 8px 30px rgba(247,147,26,0.3)";
             }}
             onMouseOut={(e) => {
               (e.currentTarget as HTMLDivElement).style.transform = "scale(1)";
-              (e.currentTarget as HTMLDivElement).style.boxShadow =
-                "0 4px 15px rgba(0,0,0,0.5)";
+              (e.currentTarget as HTMLDivElement).style.boxShadow = "0 4px 15px rgba(0,0,0,0.5)";
             }}
           >
             <img
@@ -164,16 +196,10 @@ export default function App() {
                   whiteSpace: "nowrap" as const,
                 }}
               >
-                {img.title || "Bitcoin Image"}
+                {img.title}
               </p>
-              <p
-                style={{
-                  fontSize: "11px",
-                  color: "#666",
-                  marginTop: "4px",
-                }}
-              >
-                {img.source || "Unknown source"}
+              <p style={{ fontSize: "11px", color: "#666", marginTop: "4px" }}>
+                {img.source}
               </p>
             </div>
           </div>
