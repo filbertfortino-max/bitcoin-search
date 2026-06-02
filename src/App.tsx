@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const BITCOIN_IMAGES = [
   {
-    original: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/1200px-Bitcoin.svg.png",
+    original: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/1280px-Bitcoin.svg.png",
     title: "Bitcoin Official Logo",
     source: "wikipedia.org"
   },
